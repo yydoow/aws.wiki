@@ -53,7 +53,7 @@ So moving on, let’s perform our first connection to AWS.
 A table should be produced showing the **Endpoint** and **RegionName** fields of the AWS regions that support Ec2.
 
     $ aws ec2 describe-availability-zones
-The output from **describe-availability-zones** should be that of the [[AWS Availability Zones|The regions are:]] for our configured region.
+The output from **describe-availability-zones** should be that of the [[AWS Availability Zones|]] for our configured region.
 
 awscli understands that we may not just want to stick to a single region.
 
@@ -114,11 +114,13 @@ What we’re interested in finding is the value for **ImageId**. If you are conn
         --security-groups MySecurityGroupSSHOnly
 **run-instances** creates 1 or more Ec2 instances and should output a lot of data.
 
-**InstanceId**: This is the Ec2 instance id which we will use to reference this newly provisioned machine with all future awscli commands.
-**InstanceType**: The type of the instance represents the set combination of CPU, memory, storage and networking capacity that this Ec2 instance has. t1.micro is the smallest instance type available and for new AWS customers is within the [AWS Free Usage Tier](http://aws.amazon.com/free/).
-**PublicDnsName**: The DNS record that is automatically created by AWS when we provisioned a new server. This DNS record resolves to the external IP address which is found under **PublicIpAddress**.
-**GroupId** under **SecurityGroups**: the AWS Security Group that the Ec2 instance is associated with.
-If **run-instances** is successful, we should now have an Ec2 instance booting.
+**InstanceId**: This is the Ec2 instance id which we will use to reference this newly provisioned machine with all future awscli commands.  
+**InstanceType**: The type of the instance represents the set combination of CPU, memory, storage and networking capacity that this Ec2 instance has. t1.micro is the smallest instance type available and for new AWS customers is within the [AWS Free Usage Tier](http://aws.amazon.com/free/).  
+**PublicDnsName**: The DNS record that is automatically created by AWS when we provisioned a new server. This DNS record resolves to the external IP address which is found under **PublicIpAddress**.  
+**GroupId** under **SecurityGroups**: the AWS Security Group that the Ec2 instance is associated with.  > > > 
+***
+
+If **run-instances** is successful, we should now have an Ec2 instance booting.   
 
     $ aws ec2 describe-instances
 
@@ -132,3 +134,4 @@ A useful awscli feature is **get-console-output** which allows us to view the Li
     $ aws ec2 get-console-output --instance-id i-0d9c2b31 \
       | sed 's/\\n/\n/g' | sed 's/\\r/\r/g'`
 Continue with Part 2, Introduction to the AWS Command Line Tool.
+***
