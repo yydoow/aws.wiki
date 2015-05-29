@@ -53,11 +53,13 @@ So moving on, let’s perform our first connection to AWS.
 A table should be produced showing the **Endpoint** and **RegionName** fields of the AWS regions that support Ec2.
 
     $ aws ec2 describe-availability-zones
+
 The output from **describe-availability-zones** should be that of the [[AWS Availability Zones|]] for our configured region.
 
 awscli understands that we may not just want to stick to a single region.
 
     $ aws ec2 describe-availability-zones --region us-west-2
+
 By passing the **—region** argument, we change the region that awscli queries from the default we have configured with the **aws configure** command.
 
 ##Provisioning an Ec2 Instance
@@ -102,8 +104,8 @@ AMI IDs for images differ between regions. We can use **describe-images** to det
 
 The **name** for this AMI is **amzn-ami-pv-2013.09.2.x86_64-ebs** with the **owner** being **amazon**.
 
-$ aws ec2 describe-images --owners amazon \
-    --filters Name=name,Values=amzn-ami-pv-2013.09.2.x86_64-ebs
+    $ aws ec2 describe-images --owners amazon \
+        --filters Name=name,Values=amzn-ami-pv-2013.09.2.x86_64-ebs
 
 We’ve combined **—owners** and applied the **name filter** which produces some important details on the AMI.
 
